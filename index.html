@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AACCSC — African Academy of Chaplaincy & Clinical Spiritual Care</title>
+    <meta name="description" content="Certifying Excellence in Spiritual Care. Equipping Africa's caregivers with world-class clinical spiritual care training and international certification.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.13.5/dist/cdn.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"DM Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: { DEFAULT: '#0C447C', dark: '#08335D', light: '#1a5a9e' },
+                        gold: { DEFAULT: '#BA7517', light: '#D4943F', pale: '#f5e8d0' },
+                        warm: { white: '#F1EFE8', dark: '#E8E4DA' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        [x-cloak] { display: none !important; }
+
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .animate-marquee { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-up { animation: fadeUp 0.7s ease forwards; }
+        .fade-up-1 { animation-delay: 0.1s; opacity: 0; }
+        .fade-up-2 { animation-delay: 0.25s; opacity: 0; }
+        .fade-up-3 { animation-delay: 0.4s; opacity: 0; }
+        .fade-up-4 { animation-delay: 0.55s; opacity: 0; }
+
+        @keyframes slideInRight { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: translateX(0); } }
+        .slide-in-right { animation: slideInRight 0.5s ease forwards; }
+
+        @keyframes slideOutRight { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(60px); } }
+        .slide-out-right { animation: slideOutRight 0.3s ease forwards; }
+
+        .section-label::before {
+            content: '';
+            width: 30px; height: 1px;
+            background-color: #BA7517;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 12px;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #BA7517; border-radius: 10px; }
+
+        .glass { background: rgba(255,255,255,0.07); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); }
+
+        .stat-card::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(186,117,23,0.08) 0%, transparent 60%);
+            border-radius: inherit;
+            pointer-events: none;
+        }
+
+        .faq-answer { overflow: hidden; transition: max-height 0.4s ease, opacity 0.4s ease; }
+
+        /* Sticky CTA */
+        #sticky-cta { transition: all 0.4s cubic-bezier(0.16,1,0.3,1); }
+
+        /* Module expand */
+        .module-extra { max-height: 0; overflow: hidden; transition: max-height 0.5s ease; }
+        .module-extra.open { max-height: 600px; }
+
+        /* Focus styles for accessibility */
+        :focus-visible { outline: 2px solid #BA7517; outline-offset: 3px; border-radius: 4px; }
+    </style>
+</head>
+
+<body
+    x-data="{
+        view: 'home',
+        mobileMenu: false,
+        scrolled: false,
+        activeFaq: null,
+        testimonialIdx: 0,
+        showModules: false,
+        showStickyCta: false,
+        form: { name: '', email: '', phone: '', course: 'Professional Diploma in Clinical Spiritual Care', background: '', heardFrom: '' },
+        submitted: false,
+        formLoading: false,
+        async submitForm() {
+            this.formLoading = true;
+            await new Promise(r => setTimeout(r, 1200));
+            this.formLoading = false;
+            this.submitted = true;
+        }
+    }"
+    @scroll.window="scrolled = (window.pageYOffset > 50); showStickyCta = (window.pageYOffset > 600)"
+    class="bg-warm-white text-gray-900 font-sans leading-relaxed antialiased overflow-x-hidden"
+>
+
+<!-- ═══════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════ -->
+<nav :class="scrolled || view !== 'home' ? 'bg-navy/96 backdrop-blur-md py-4 shadow-lg' : 'bg-transparent py-6'"
+     class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+
+        <a @click="view = 'home'; window.scrollTo(0,0)" class="flex items-center gap-3 cursor-pointer group" aria-label="AACCSC Home">
+            <div class="w-10 h-10 bg-gold rounded-xl flex items-center justify-center text-white font-bold shadow-lg transition-transform duration-300 group-hover:rotate-12 select-none">A</div>
+            <div class="flex flex-col">
+                <span class="font-serif text-xl font-bold text-white leading-none">AACCSC</span>
+                <span class="text-[8px] font-bold text-warm-white/70 uppercase tracking-[0.3em] mt-1">Academy of Chaplaincy</span>
+            </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8">
+            <a @click="view = 'home'; $nextTick(() => { document.getElementById('why')?.scrollIntoView({behavior:'smooth'}) })"
+               :class="view === 'home' ? 'text-white' : 'text-white/60'"
+               class="text-[10px] uppercase tracking-[0.25em] font-bold hover:text-gold transition-colors cursor-pointer">Why AACCSC</a>
+            <a @click="view = 'course'; window.scrollTo(0,0)"
+               :class="view === 'course' ? 'text-gold border-b border-gold pb-0.5' : 'text-white/90'"
+               class="text-[10px] cursor-pointer uppercase tracking-[0.25em] font-bold hover:text-gold transition-colors">Curriculum</a>
+            <a @click="view = 'home'; $nextTick(() => { document.getElementById('testimonials')?.scrollIntoView({behavior:'smooth'}) })"
+               class="text-[10px] uppercase tracking-[0.25em] font-bold text-white/90 hover:text-gold transition-colors cursor-pointer">Testimonials</a>
+            <a @click="view = 'home'; $nextTick(() => { document.getElementById('faq')?.scrollIntoView({behavior:'smooth'}) })"
+               class="text-[10px] uppercase tracking-[0.25em] font-bold text-white/90 hover:text-gold transition-colors cursor-pointer">FAQ</a>
+            <button @click="view = 'register'; window.scrollTo(0,0)"
+                    :class="view === 'register' ? 'bg-gold-light' : 'bg-gold'"
+                    class="text-white px-7 py-3 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-gold-light transition-all shadow-lg shadow-gold/20">
+                Enroll Now
+            </button>
+        </div>
+
+        <button @click="mobileMenu = true" class="md:hidden text-white p-2" aria-label="Open menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+            </svg>
+        </button>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div x-show="mobileMenu" x-cloak class="fixed inset-0 z-[60] md:hidden">
+    <div @click="mobileMenu = false" class="absolute inset-0 bg-navy/70 backdrop-blur-sm"></div>
+    <div x-show="mobileMenu"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="translate-x-full"
+         x-transition:enter-end="translate-x-0"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="translate-x-0"
+         x-transition:leave-end="translate-x-full"
+         class="absolute top-0 right-0 w-[80%] h-full bg-navy p-10 flex flex-col gap-10 border-l border-white/10">
+        <button @click="mobileMenu = false" class="self-end text-white" aria-label="Close menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+        <nav class="flex flex-col gap-8">
+            <a @click="view = 'home'; mobileMenu = false; $nextTick(() => document.getElementById('why')?.scrollIntoView({behavior:'smooth'}))" class="text-4xl font-serif text-white hover:text-gold transition-colors cursor-pointer">Why AACCSC</a>
+            <a @click="view = 'course'; mobileMenu = false; window.scrollTo(0,0)" class="text-4xl font-serif text-white hover:text-gold transition-colors cursor-pointer">Curriculum</a>
+            <a @click="view = 'home'; mobileMenu = false; $nextTick(() => document.getElementById('testimonials')?.scrollIntoView({behavior:'smooth'}))" class="text-4xl font-serif text-white hover:text-gold transition-colors cursor-pointer">Testimonials</a>
+            <a @click="view = 'home'; mobileMenu = false; $nextTick(() => document.getElementById('faq')?.scrollIntoView({behavior:'smooth'}))" class="text-4xl font-serif text-white hover:text-gold transition-colors cursor-pointer">FAQ</a>
+            <button @click="view = 'register'; mobileMenu = false; window.scrollTo(0,0)" class="bg-gold text-white py-5 rounded-2xl font-bold uppercase tracking-widest mt-4">Enroll Now</button>
+        </nav>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     STICKY CTA
+═══════════════════════════════════════ -->
+<div id="sticky-cta"
+     x-show="showStickyCta && view === 'home'"
+     x-transition:enter="transition ease-out duration-500"
+     x-transition:enter-start="opacity-0 translate-y-full"
+     x-transition:enter-end="opacity-100 translate-y-0"
+     x-transition:leave="transition ease-in duration-300"
+     x-transition:leave-start="opacity-100 translate-y-0"
+     x-transition:leave-end="opacity-0 translate-y-full"
+     x-cloak
+     class="fixed bottom-6 right-6 z-40">
+    <button @click="view = 'register'; window.scrollTo(0,0)"
+            class="bg-gold text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest text-xs shadow-2xl shadow-gold/40 hover:bg-gold-light transition-all flex items-center gap-3">
+        <span class="w-2 h-2 bg-white rounded-full animate-pulse"></span>
+        Enroll Now — 2026 Cohort Open
+    </button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     MAIN
+═══════════════════════════════════════ -->
+<main>
+
+<!-- ════════════════════════════
+     HOME VIEW
+════════════════════════════ -->
+<div x-show="view === 'home'">
+
+    <!-- HERO -->
+    <section class="relative min-h-screen flex items-center pt-20 bg-navy overflow-hidden">
+        <!-- Background ambience -->
+        <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+            <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-gold/10 rounded-full blur-[160px]"></div>
+            <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-700/10 rounded-full blur-[160px]"></div>
+            <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center relative z-10 py-20">
+            <div>
+                <div class="section-label text-gold font-bold uppercase tracking-[0.3em] text-[11px] mb-8 fade-up fade-up-1">
+                    African Academy of Chaplaincy
+                </div>
+                <h1 class="font-serif text-5xl md:text-8xl text-white leading-[0.9] mb-10 tracking-tight fade-up fade-up-2">
+                    Certifying <br>
+                    <span class="italic text-gold">Excellence</span> <br>
+                    in Spiritual Care.
+                </h1>
+                <p class="text-warm-white/70 text-lg md:text-xl max-w-xl mb-12 font-light leading-relaxed fade-up fade-up-3">
+                    Equipping Africa's caregivers with world-class clinical spiritual care training and internationally recognised certification.
+                </p>
+                <div class="flex flex-wrap gap-6 fade-up fade-up-4">
+                    <button @click="view = 'course'; window.scrollTo(0,0)"
+                            class="bg-gold text-white px-10 py-5 rounded-md font-bold uppercase tracking-widest text-xs hover:bg-gold-light transition-all shadow-2xl shadow-gold/20">
+                        Explore Curriculum
+                    </button>
+                    <button @click="view = 'register'; window.scrollTo(0,0)"
+                            class="border border-white/20 text-white px-10 py-5 rounded-md font-bold uppercase tracking-widest text-xs hover:bg-white/10 transition-all">
+                        Enroll Now
+                    </button>
+                </div>
+            </div>
+
+            <div class="hidden lg:block relative fade-up fade-up-3">
+                <div class="absolute -inset-4 bg-gold/10 rounded-3xl blur-2xl"></div>
+                <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=800&q=80"
+                     alt="A chaplain offering compassionate support to a patient in a clinical setting"
+                     class="relative rounded-2xl shadow-2xl object-cover w-full h-[580px] brightness-90">
+                <div class="absolute bottom-6 left-6 glass rounded-2xl p-5">
+                    <div class="text-gold font-bold uppercase tracking-widest text-[9px] mb-1">Next Cohort</div>
+                    <div class="text-white font-serif text-xl">September 2026</div>
+                    <div class="text-white/50 text-xs mt-1">Applications close 1 August</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <section class="bg-navy border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-px bg-white/5">
+            <div class="bg-navy px-10 py-8 text-center">
+                <div class="font-serif text-4xl md:text-5xl text-gold mb-2">500+</div>
+                <div class="text-white/50 text-xs uppercase tracking-widest font-bold">Graduates</div>
+            </div>
+            <div class="bg-navy px-10 py-8 text-center">
+                <div class="font-serif text-4xl md:text-5xl text-gold mb-2">14</div>
+                <div class="text-white/50 text-xs uppercase tracking-widest font-bold">African Countries</div>
+            </div>
+            <div class="bg-navy px-10 py-8 text-center">
+                <div class="font-serif text-4xl md:text-5xl text-gold mb-2">93%</div>
+                <div class="text-white/50 text-xs uppercase tracking-widest font-bold">Employment Rate</div>
+            </div>
+            <div class="bg-navy px-10 py-8 text-center">
+                <div class="font-serif text-4xl md:text-5xl text-gold mb-2">12</div>
+                <div class="text-white/50 text-xs uppercase tracking-widest font-bold">Years of Excellence</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTNERS MARQUEE -->
+    <div class="bg-white py-10 border-y border-gray-100 overflow-hidden">
+        <p class="text-center text-[9px] font-bold uppercase tracking-[0.3em] text-gray-300 mb-6">Recognised & Affiliated With</p>
+        <div class="animate-marquee">
+            <div class="flex items-center gap-20 px-10">
+                <span class="text-navy/25 font-serif text-xl italic whitespace-nowrap">Association of Professional Chaplains</span>
+                <span class="text-navy/25 font-serif text-xl italic whitespace-nowrap">College of Healthcare Chaplaincy</span>
+                <span class="text-navy/25 font-serif text-xl italic whitespace-nowrap">African Health Professions Council</span>
+                <span class="text-navy/25 font-serif text-xl italic whitespace-nowrap">International Association for Spiritual Care</span>
+                <span class="text-navy/25 font-serif text-xl italic whitespace-nowrap">Association of Professional Chaplains</span>
+                <span class="text-navy/25 font-serif text-xl italic whitespace-nowrap">College of Healthcare Chaplaincy</span>
+                <span class="text-navy/25 font-serif text-xl italic whitespace-nowrap">African Health Professions Council</span>
+                <span class="text-navy/25 font-serif text-xl italic whitespace-nowrap">International Association for Spiritual Care</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT / ORIGIN STORY -->
+    <section class="py-28 px-6 bg-warm-white">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+            <div class="relative">
+                <div class="absolute -inset-6 bg-gold/5 rounded-3xl"></div>
+                <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=80"
+                     alt="Diverse group of healthcare professionals and chaplains collaborating in an African hospital"
+                     class="relative rounded-2xl shadow-xl object-cover w-full h-[500px]">
+                <div class="absolute -bottom-6 -right-6 bg-navy rounded-2xl p-8 shadow-2xl max-w-[220px]">
+                    <div class="font-serif text-3xl text-gold mb-1">2014</div>
+                    <div class="text-white/70 text-xs leading-relaxed">Founded in Nairobi with a vision to professionalise spiritual care across Africa</div>
+                </div>
+            </div>
+            <div>
+                <div class="section-label text-gold font-bold uppercase tracking-[0.2em] text-[11px] mb-6">Our Story</div>
+                <h2 class="font-serif text-4xl md:text-5xl text-navy leading-tight mb-8">
+                    Born from a <span class="italic text-gold">Continent's</span> Need.
+                </h2>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    In 2014, a coalition of African physicians, theologians, and social workers recognised a critical gap: Africa's hospitals, hospices, and healthcare institutions lacked a rigorous, culturally-grounded framework for spiritual care.
+                </p>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    AACCSC was founded to bridge that gap — combining the depth of African spiritual traditions with the clinical rigour of international chaplaincy standards. Today, our graduates serve in over 14 countries, from rural community clinics to urban tertiary hospitals.
+                </p>
+                <p class="text-gray-600 leading-relaxed mb-10">
+                    We are not importing a Western model. We are building an African institution — one that honours the continent's diverse faith landscape while meeting the demands of modern clinical practice.
+                </p>
+                <a @click="view = 'course'; window.scrollTo(0,0)"
+                   class="inline-flex items-center gap-3 text-navy font-bold uppercase tracking-widest text-xs border-b-2 border-gold pb-1 cursor-pointer hover:text-gold transition-colors">
+                    Explore Our Curriculum
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY SECTION -->
+    <section id="why" class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+                <div class="max-w-2xl">
+                    <div class="section-label text-gold font-bold uppercase tracking-[0.2em] text-[11px] mb-6">Why AACCSC</div>
+                    <h2 class="font-serif text-4xl md:text-6xl text-navy leading-tight">
+                        Setting the <span class="italic text-gold">Gold Standard</span> for Spiritual Care.
+                    </h2>
+                </div>
+                <p class="text-gray-500 max-w-sm text-sm leading-relaxed mb-2">
+                    We provide the rigorous training necessary for chaplains to serve effectively in healthcare, military, and corporate environments across Africa and beyond.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-warm-white rounded-2xl overflow-hidden border border-warm-dark shadow-sm">
+                <div class="bg-white p-12 hover:bg-warm-white/60 transition-colors duration-500 group">
+                    <div class="text-gold mb-8 transition-transform duration-300 group-hover:scale-110 w-fit">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl text-navy mb-4">Clinical Integration</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Bridging the gap between spiritual care and clinical medical practice in Africa's unique healthcare contexts.</p>
+                </div>
+                <div class="bg-white p-12 hover:bg-warm-white/60 transition-colors duration-500 group">
+                    <div class="text-gold mb-8 transition-transform duration-300 group-hover:scale-110 w-fit">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl text-navy mb-4">Global Standards</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Affiliated with internationally recognised bodies. Your certificate opens doors worldwide.</p>
+                </div>
+                <div class="bg-white p-12 hover:bg-warm-white/60 transition-colors duration-500 group">
+                    <div class="text-gold mb-8 transition-transform duration-300 group-hover:scale-110 w-fit">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl text-navy mb-4">Expert Faculty</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Learn from seasoned African practitioners with decades of field experience in clinical settings.</p>
+                </div>
+                <div class="bg-white p-12 hover:bg-warm-white/60 transition-colors duration-500 group">
+                    <div class="text-gold mb-8 transition-transform duration-300 group-hover:scale-110 w-fit">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A10.003 10.003 0 0012 3c1.268 0 2.39.234 3.41.659m-4.74 12.892A10.003 10.003 0 0112 21c-1.268 0-2.39-.234-3.41-.659m4.74-12.892a9.959 9.959 0 013.11 8.602"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl text-navy mb-4">Ethical Excellence</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Grounded in a robust framework of professional ethics, multi-faith sensitivity, and cultural humility.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="py-24 px-6 bg-warm-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="section-label text-gold font-bold uppercase tracking-[0.2em] text-[11px] mb-6 inline-block">Fees & Investment</div>
+                <h2 class="font-serif text-4xl md:text-5xl text-navy">Transparent <span class="italic text-gold">Pricing</span></h2>
+                <p class="text-gray-500 mt-4 max-w-xl mx-auto text-sm">All fees are inclusive of study materials, supervision, and certification. Flexible payment plans available.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 items-stretch">
+                <!-- Short Course -->
+                <div class="bg-white rounded-3xl p-10 border border-navy/5 shadow-sm flex flex-col">
+                    <div class="text-gold font-bold uppercase tracking-widest text-[10px] mb-4">Short Course</div>
+                    <h3 class="font-serif text-2xl text-navy mb-2">Grief & Bereavement</h3>
+                    <p class="text-gray-400 text-sm mb-8 flex-1">An intensive 6-week programme for practitioners needing focused bereavement training.</p>
+                    <div class="mb-8">
+                        <span class="font-serif text-5xl text-navy">$420</span>
+                        <span class="text-gray-400 text-sm ml-2">/ once-off</span>
+                    </div>
+                    <ul class="space-y-3 text-sm text-gray-500 mb-10">
+                        <li class="flex items-center gap-3"><span class="text-gold">✓</span> 6 weeks, fully online</li>
+                        <li class="flex items-center gap-3"><span class="text-gold">✓</span> Certificate of completion</li>
+                        <li class="flex items-center gap-3"><span class="text-gold">✓</span> 2 live supervision sessions</li>
+                    </ul>
+                    <button @click="view = 'register'; window.scrollTo(0,0)"
+                            class="w-full border-2 border-navy text-navy py-4 rounded-2xl font-bold uppercase tracking-widest text-xs hover:bg-navy hover:text-white transition-all">
+                        Apply Now
+                    </button>
+                </div>
+
+                <!-- Certificate -->
+                <div class="bg-white rounded-3xl p-10 border border-navy/5 shadow-sm flex flex-col">
+                    <div class="text-gold font-bold uppercase tracking-widest text-[10px] mb-4">Certificate</div>
+                    <h3 class="font-serif text-2xl text-navy mb-2">Advanced Bioethics</h3>
+                    <p class="text-gray-400 text-sm mb-8 flex-1">A rigorous 6-month certificate for healthcare professionals navigating complex ethical dilemmas.</p>
+                    <div class="mb-8">
+                        <span class="font-serif text-5xl text-navy">$980</span>
+                        <span class="text-gray-400 text-sm ml-2">/ or 3 × $340</span>
+                    </div>
+                    <ul class="space-y-3 text-sm text-gray-500 mb-10">
+                        <li class="flex items-center gap-3"><span class="text-gold">✓</span> 6 months, hybrid format</li>
+                        <li class="flex items-center gap-3"><span class="text-gold">✓</span> Internationally recognised certificate</li>
+                        <li class="flex items-center gap-3"><span class="text-gold">✓</span> 8 clinical supervision hours</li>
+                        <li class="flex items-center gap-3"><span class="text-gold">✓</span> Access to alumni network</li>
+                    </ul>
+                    <button @click="view = 'register'; window.scrollTo(0,0)"
+                            class="w-full border-2 border-navy text-navy py-4 rounded-2xl font-bold uppercase tracking-widest text-xs hover:bg-navy hover:text-white transition-all">
+                        Apply Now
+                    </button>
+                </div>
+
+                <!-- Flagship -->
+                <div class="bg-navy rounded-3xl p-10 border border-gold/20 shadow-2xl flex flex-col relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-gold text-white text-[9px] font-bold uppercase tracking-widest px-4 py-2 rounded-bl-2xl">Most Popular</div>
+                    <div class="absolute -bottom-16 -right-16 w-48 h-48 bg-gold/5 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="text-gold font-bold uppercase tracking-widest text-[10px] mb-4">Flagship Programme</div>
+                    <h3 class="font-serif text-2xl text-white mb-2">Professional Diploma</h3>
+                    <p class="text-white/50 text-sm mb-8 flex-1">The complete 12-month pathway to becoming a board-certified clinical chaplain in Africa.</p>
+                    <div class="mb-8">
+                        <span class="font-serif text-5xl text-white">$1,850</span>
+                        <span class="text-white/40 text-sm ml-2">/ or 6 × $320</span>
+                    </div>
+                    <ul class="space-y-3 text-sm text-white/60 mb-10">
+                        <li class="flex items-center gap-3"><span class="text-gold">✓</span> 12 months, hybrid format</li>
+                        <li class="flex items-center gap-3"><span class="text-gold">✓</span> Board-accredited diploma</li>
+                        <li class="flex items-center gap-3"><span class="text-gold">✓</span> 400-hour clinical placement</li>
+                        <li class="flex items-center gap-3"><span class="text-gold">✓</span> Full alumni & CPD access</li>
+                        <li class="flex items-center gap-3"><span class="text-gold">✓</span> Job placement support</li>
+                    </ul>
+                    <button @click="view = 'register'; window.scrollTo(0,0)"
+                            class="w-full bg-gold text-white py-4 rounded-2xl font-bold uppercase tracking-widest text-xs hover:bg-gold-light transition-all shadow-xl shadow-gold/20">
+                        Apply Now
+                    </button>
+                </div>
+            </div>
+            <p class="text-center text-gray-400 text-xs mt-8">Partial scholarships available for candidates from low-income contexts. <a @click="view = 'register'; window.scrollTo(0,0)" class="text-navy underline cursor-pointer hover:text-gold transition-colors">Contact us to enquire.</a></p>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="py-24 px-6 bg-navy text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div>
+                    <div class="section-label text-gold font-bold uppercase tracking-[0.2em] text-[11px] mb-8">Testimonials</div>
+                    <h2 class="font-serif text-4xl md:text-6xl mb-6 leading-tight">Voices of <span class="italic text-gold">Impact</span>.</h2>
+                    <p class="text-white/50 text-sm mb-12 max-w-sm">Hear from graduates who have transformed their practice — and the lives of those they serve.</p>
+                    <div class="flex gap-4">
+                        <button @click="testimonialIdx = (testimonialIdx === 0 ? 2 : testimonialIdx - 1)"
+                                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-navy transition-all"
+                                aria-label="Previous testimonial">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                        <button @click="testimonialIdx = (testimonialIdx === 2 ? 0 : testimonialIdx + 1)"
+                                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-navy transition-all"
+                                aria-label="Next testimonial">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="flex items-center gap-2 ml-2">
+                            <span :class="testimonialIdx===0 ? 'w-8 bg-gold' : 'w-2 bg-white/20'" class="h-2 rounded-full transition-all duration-300"></span>
+                            <span :class="testimonialIdx===1 ? 'w-8 bg-gold' : 'w-2 bg-white/20'" class="h-2 rounded-full transition-all duration-300"></span>
+                            <span :class="testimonialIdx===2 ? 'w-8 bg-gold' : 'w-2 bg-white/20'" class="h-2 rounded-full transition-all duration-300"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative min-h-[300px]">
+                    <div class="text-gold opacity-10 absolute -top-10 -left-10" aria-hidden="true">
+                        <svg class="w-28 h-28" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21V18c0-1.105.895-2 2-2h3c.552 0 1-.448 1-1V9c0-.552-.448-1-1-1h-3c-1.105 0-2-.895-2-2V3h7v12c0 3.314-2.686 6-6 6h-1zm-11 0V18c0-1.105.895-2 2-2h3c.552 0 1-.448 1-1V9c0-.552-.448-1-1-1H5c-1.105 0-2-.895-2-2V3h7v12c0 3.314-2.686 6-6 6H3z"/></svg>
+                    </div>
+
+                    <template x-if="testimonialIdx === 0">
+                        <div class="relative z-10">
+                            <blockquote class="font-serif text-2xl md:text-3xl italic leading-relaxed mb-10 text-white">
+                                "The AACCSC training transformed my approach to patient care. I now have the clinical tools to match my spiritual calling — and the confidence to be taken seriously in the ward."
+                            </blockquote>
+                            <div class="flex items-center gap-4">
+                                <img src="https://i.pravatar.cc/150?u=sarah_omari"
+                                     alt="Dr. Sarah Omari"
+                                     class="w-16 h-16 rounded-full border-2 border-gold object-cover">
+                                <div>
+                                    <div class="font-bold text-lg">Dr. Sarah Omari</div>
+                                    <div class="text-gold text-xs uppercase tracking-widest mt-1">Senior Physician · Nairobi, Kenya</div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    <template x-if="testimonialIdx === 1">
+                        <div class="relative z-10">
+                            <blockquote class="font-serif text-2xl md:text-3xl italic leading-relaxed mb-10 text-white">
+                                "Finally, a certification that carries weight internationally. The faculty's depth of knowledge is genuinely world-class — and they understand Africa."
+                            </blockquote>
+                            <div class="flex items-center gap-4">
+                                <img src="https://i.pravatar.cc/150?u=john_mutua"
+                                     alt="Rev. John Mutua"
+                                     class="w-16 h-16 rounded-full border-2 border-gold object-cover">
+                                <div>
+                                    <div class="font-bold text-lg">Rev. John Mutua</div>
+                                    <div class="text-gold text-xs uppercase tracking-widest mt-1">Hospital Chaplain · Kampala, Uganda</div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    <template x-if="testimonialIdx === 2">
+                        <div class="relative z-10">
+                            <blockquote class="font-serif text-2xl md:text-3xl italic leading-relaxed mb-10 text-white">
+                                "The ethical framework the Academy gave me is indispensable. It changed how I navigate the deeply complex spiritual needs of patients and families."
+                            </blockquote>
+                            <div class="flex items-center gap-4">
+                                <img src="https://i.pravatar.cc/150?u=grace_akello"
+                                     alt="Grace Akello"
+                                     class="w-16 h-16 rounded-full border-2 border-gold object-cover">
+                                <div>
+                                    <div class="font-bold text-lg">Grace Akello</div>
+                                    <div class="text-gold text-xs uppercase tracking-widest mt-1">Social Worker · Dar es Salaam, Tanzania</div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-24 px-6 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="section-label text-gold font-bold uppercase tracking-[0.2em] text-[11px] mb-6 inline-block">FAQ</div>
+                <h2 class="font-serif text-4xl md:text-5xl text-navy">Common <span class="italic text-gold">Questions</span></h2>
+            </div>
+
+            <div class="space-y-3">
+                <!-- Q1 -->
+                <div class="border border-navy/8 rounded-2xl overflow-hidden bg-warm-white/40">
+                    <button @click="activeFaq = activeFaq === 1 ? null : 1"
+                            class="w-full text-left px-8 py-6 flex items-center justify-between gap-6"
+                            :aria-expanded="activeFaq === 1">
+                        <span class="font-serif text-xl text-navy">Who is this programme for?</span>
+                        <span :class="activeFaq === 1 ? 'rotate-45 text-gold' : 'text-navy/40'"
+                              class="transition-transform duration-300 text-2xl flex-shrink-0 font-light">+</span>
+                    </button>
+                    <div class="faq-answer px-8" :style="activeFaq === 1 ? 'max-height:400px; opacity:1; padding-bottom:1.5rem' : 'max-height:0; opacity:0'">
+                        <p class="text-gray-500 text-sm leading-relaxed">AACCSC programmes are designed for practising healthcare professionals, clergy, social workers, counsellors, and community caregivers who wish to formalise or deepen their spiritual care competencies. No prior formal chaplaincy training is required for most programmes — we accept applicants with relevant ministry, clinical, or social work backgrounds.</p>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="border border-navy/8 rounded-2xl overflow-hidden bg-warm-white/40">
+                    <button @click="activeFaq = activeFaq === 2 ? null : 2"
+                            class="w-full text-left px-8 py-6 flex items-center justify-between gap-6"
+                            :aria-expanded="activeFaq === 2">
+                        <span class="font-serif text-xl text-navy">How is the programme delivered?</span>
+                        <span :class="activeFaq === 2 ? 'rotate-45 text-gold' : 'text-navy/40'"
+                              class="transition-transform duration-300 text-2xl flex-shrink-0 font-light">+</span>
+                    </button>
+                    <div class="faq-answer px-8" :style="activeFaq === 2 ? 'max-height:400px; opacity:1; padding-bottom:1.5rem' : 'max-height:0; opacity:0'">
+                        <p class="text-gray-500 text-sm leading-relaxed">All programmes use a hybrid format. Academic modules are delivered online via our learning management system, allowing you to study part-time alongside your existing work. Clinical placement and supervision components are conducted in-person, typically at an accredited partner institution near you. We have partner sites in Kenya, Uganda, Tanzania, Ghana, Nigeria, Rwanda, and South Africa.</p>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="border border-navy/8 rounded-2xl overflow-hidden bg-warm-white/40">
+                    <button @click="activeFaq = activeFaq === 3 ? null : 3"
+                            class="w-full text-left px-8 py-6 flex items-center justify-between gap-6"
+                            :aria-expanded="activeFaq === 3">
+                        <span class="font-serif text-xl text-navy">Is the certification internationally recognised?</span>
+                        <span :class="activeFaq === 3 ? 'rotate-45 text-gold' : 'text-navy/40'"
+                              class="transition-transform duration-300 text-2xl flex-shrink-0 font-light">+</span>
+                    </button>
+                    <div class="faq-answer px-8" :style="activeFaq === 3 ? 'max-height:400px; opacity:1; padding-bottom:1.5rem' : 'max-height:0; opacity:0'">
+                        <p class="text-gray-500 text-sm leading-relaxed">Yes. Our Professional Diploma is accredited by the College of Healthcare Chaplaincy and recognised by the International Association for Spiritual Care (IASC). Graduates are eligible to apply for board certification through these bodies, which is recognised by healthcare employers in Europe, North America, and across Africa.</p>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="border border-navy/8 rounded-2xl overflow-hidden bg-warm-white/40">
+                    <button @click="activeFaq = activeFaq === 4 ? null : 4"
+                            class="w-full text-left px-8 py-6 flex items-center justify-between gap-6"
+                            :aria-expanded="activeFaq === 4">
+                        <span class="font-serif text-xl text-navy">Are scholarships or financial aid available?</span>
+                        <span :class="activeFaq === 4 ? 'rotate-45 text-gold' : 'text-navy/40'"
+                              class="transition-transform duration-300 text-2xl flex-shrink-0 font-light">+</span>
+                    </button>
+                    <div class="faq-answer px-8" :style="activeFaq === 4 ? 'max-height:400px; opacity:1; padding-bottom:1.5rem' : 'max-height:0; opacity:0'">
+                        <p class="text-gray-500 text-sm leading-relaxed">We offer a limited number of partial scholarships each cohort for candidates from low-income contexts or those serving in resource-constrained settings. All programmes also offer flexible instalment plans at no additional cost. Indicate your interest in financial support in your application and our admissions team will follow up with you.</p>
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="border border-navy/8 rounded-2xl overflow-hidden bg-warm-white/40">
+                    <button @click="activeFaq = activeFaq === 5 ? null : 5"
+                            class="w-full text-left px-8 py-6 flex items-center justify-between gap-6"
+                            :aria-expanded="activeFaq === 5">
+                        <span class="font-serif text-xl text-navy">What happens after I graduate?</span>
+                        <span :class="activeFaq === 5 ? 'rotate-45 text-gold' : 'text-navy/40'"
+                              class="transition-transform duration-300 text-2xl flex-shrink-0 font-light">+</span>
+                    </button>
+                    <div class="faq-answer px-8" :style="activeFaq === 5 ? 'max-height:400px; opacity:1; padding-bottom:1.5rem' : 'max-height:0; opacity:0'">
+                        <p class="text-gray-500 text-sm leading-relaxed">Graduates join our active alumni network spanning 14 African countries. We offer continuing professional development (CPD) modules, an annual symposium, and a job placement support service with partnerships at major teaching hospitals, hospices, and NGOs across the continent. Our 93% employment rate reflects the strength of this network.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <p class="text-gray-400 text-sm">Have a different question? <a href="mailto:info@aacsc.org" class="text-navy font-bold underline hover:text-gold transition-colors">Email our admissions team.</a></p>
+            </div>
+        </div>
+    </section>
+
+</div>
+<!-- END HOME VIEW -->
+
+<!-- ════════════════════════════
+     COURSE VIEW
+════════════════════════════ -->
+<div x-show="view === 'course'" x-cloak>
+    <section class="pt-40 pb-24 px-6 bg-navy text-white relative overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-gold/10 rounded-full blur-[120px]"></div>
+        </div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="section-label text-gold font-bold uppercase tracking-[0.3em] text-[11px] mb-8">Course Details</div>
+            <h1 class="font-serif text-5xl md:text-7xl mb-10 leading-tight">
+                Professional Diploma in <br>
+                <span class="italic text-gold">Clinical Spiritual Care</span>
+            </h1>
+            <div class="grid md:grid-cols-4 gap-12 border-t border-white/10 pt-12">
+                <div>
+                    <div class="text-gold font-bold uppercase tracking-widest text-[10px] mb-2">Duration</div>
+                    <div class="text-2xl font-serif">12 Months</div>
+                    <div class="text-white/40 text-xs mt-1">Part-time</div>
+                </div>
+                <div>
+                    <div class="text-gold font-bold uppercase tracking-widest text-[10px] mb-2">Format</div>
+                    <div class="text-2xl font-serif">Hybrid</div>
+                    <div class="text-white/40 text-xs mt-1">Online & Clinical</div>
+                </div>
+                <div>
+                    <div class="text-gold font-bold uppercase tracking-widest text-[10px] mb-2">Certification</div>
+                    <div class="text-2xl font-serif">Board Accredited</div>
+                    <div class="text-white/40 text-xs mt-1">Internationally recognised</div>
+                </div>
+                <div>
+                    <div class="text-gold font-bold uppercase tracking-widest text-[10px] mb-2">Tuition</div>
+                    <div class="text-2xl font-serif">$1,850</div>
+                    <div class="text-white/40 text-xs mt-1">or 6 × $320 instalments</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Modules -->
+    <section class="py-24 px-6 bg-warm-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="font-serif text-4xl md:text-5xl text-navy">The Complete <span class="italic text-gold">Curriculum</span></h2>
+                <p class="text-gray-500 mt-4 text-sm max-w-2xl mx-auto">12 progressive modules delivered over 12 months, combining academic rigour with supervised clinical experience.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Modules -->
+                <template x-for="(mod, i) in [
+                    { num: '01', title: 'Foundations of Spiritual Care', weeks: '4 Weeks', desc: 'Introduction to spiritual care as a clinical discipline. History, theory, and the African faith landscape.', topics: ['Defining spirituality and religion in clinical care','History of chaplaincy in Africa','Spiritual assessment tools','Multi-faith overview'] },
+                    { num: '02', title: 'Ethics in Chaplaincy', weeks: '6 Weeks', desc: 'Deep dive into bioethics, professional boundaries, and navigating moral distress in the healthcare environment.', topics: ['Principles of bioethics','Professional codes of conduct','Moral injury and resilience','Case studies in dilemmatic situations'] },
+                    { num: '03', title: 'Grief & Bereavement', weeks: '8 Weeks', desc: 'Advanced techniques for supporting patients, families, and staff through loss, death, and dying.', topics: ['Models of grief (Kübler-Ross, Worden, etc.)','Cultural practices around death in Africa','Paediatric loss','Supporting bereaved families'] },
+                    { num: '04', title: 'Trauma-Informed Care', weeks: '6 Weeks', desc: 'Understanding trauma, its physiological and spiritual dimensions, and how to provide care without causing re-traumatisation.', topics: ['Trauma neuroscience basics','Secondary traumatic stress','Spiritual injury vs spiritual distress','Trauma-informed presence'] },
+                    { num: '05', title: 'Interfaith Dialogue', weeks: '4 Weeks', desc: 'Building competence to minister compassionately across the diverse faith traditions represented in African hospitals.', topics: ['Islam, Christianity, African Traditional Religion','Navigating religious disagreement','Respecting refusal of care','Building trust with patients of different faiths'] },
+                    { num: '06', title: 'Clinical Placement', weeks: '12 Weeks', desc: '400 hours of supervised clinical experience at an accredited partner hospital or hospice, with weekly group supervision.', topics: ['In-person at a partner institution','Weekly group supervision','Individual case presentations','Final reflective portfolio'] }
+                ]" :key="i">
+                    <div class="bg-white rounded-3xl shadow-sm border border-navy/5 hover:border-gold/30 transition-all group overflow-hidden flex flex-col">
+                        <div class="p-10 flex-1">
+                            <div class="flex items-start justify-between mb-6">
+                                <div class="text-gold font-serif text-4xl opacity-20" x-text="mod.num"></div>
+                                <span class="bg-gold/10 text-gold text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full" x-text="mod.weeks"></span>
+                            </div>
+                            <h3 class="font-serif text-2xl text-navy mb-4" x-text="mod.title"></h3>
+                            <p class="text-gray-500 text-sm leading-relaxed mb-6" x-text="mod.desc"></p>
+                            <div class="space-y-2">
+                                <template x-for="t in mod.topics" :key="t">
+                                    <div class="flex items-center gap-3 text-xs text-gray-400">
+                                        <span class="w-1 h-1 rounded-full bg-gold flex-shrink-0"></span>
+                                        <span x-text="t"></span>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+            <div class="text-center mt-12">
+                <button @click="view = 'register'; window.scrollTo(0,0)"
+                        class="bg-navy text-white px-12 py-5 rounded-full font-bold uppercase tracking-widest text-xs hover:bg-gold transition-all shadow-xl">
+                    Apply for 2026 Cohort
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty -->
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <div class="section-label text-gold font-bold uppercase tracking-[0.2em] text-[11px] mb-4 inline-block">Our Faculty</div>
+                <h2 class="font-serif text-4xl md:text-5xl text-navy">Led by <span class="italic text-gold">Visionaries</span></h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="text-center group">
+                    <div class="relative w-48 h-48 mx-auto mb-8">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&q=80"
+                             alt="Prof. David K. Muli, Dean of Academy"
+                             class="w-full h-full rounded-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 border-4 border-warm-white shadow-lg">
+                    </div>
+                    <h3 class="font-serif text-2xl text-navy mb-2">Prof. David K. Muli</h3>
+                    <p class="text-gold font-bold uppercase tracking-widest text-[10px] mb-4">Dean of Academy</p>
+                    <p class="text-gray-500 text-sm leading-relaxed">A pioneer in African clinical chaplaincy with over 30 years of experience across East and West Africa.</p>
+                </div>
+                <div class="text-center group">
+                    <div class="relative w-48 h-48 mx-auto mb-8">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b332c598?w=400&h=400&fit=crop&q=80"
+                             alt="Dr. Elena Vance, Head of Bioethics"
+                             class="w-full h-full rounded-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 border-4 border-warm-white shadow-lg">
+                    </div>
+                    <h3 class="font-serif text-2xl text-navy mb-2">Dr. Elena Vance</h3>
+                    <p class="text-gold font-bold uppercase tracking-widest text-[10px] mb-4">Head of Bioethics</p>
+                    <p class="text-gray-500 text-sm leading-relaxed">Specialising in the intersection of African traditional values, faith, and modern medical ethics.</p>
+                </div>
+                <div class="text-center group">
+                    <div class="relative w-48 h-48 mx-auto mb-8">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&q=80"
+                             alt="Rev. Samuel Okoro, Clinical Supervisor"
+                             class="w-full h-full rounded-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 border-4 border-warm-white shadow-lg">
+                    </div>
+                    <h3 class="font-serif text-2xl text-navy mb-2">Rev. Samuel Okoro</h3>
+                    <p class="text-gold font-bold uppercase tracking-widest text-[10px] mb-4">Clinical Supervisor</p>
+                    <p class="text-gray-500 text-sm leading-relaxed">Expert in multi-faith spiritual care and traumatic loss, with extensive experience in conflict-affected settings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<!-- END COURSE VIEW -->
+
+<!-- ════════════════════════════
+     REGISTER VIEW
+════════════════════════════ -->
+<div x-show="view === 'register'" x-cloak class="pt-40 pb-24 px-6 bg-warm-white min-h-screen">
+    <div class="max-w-3xl mx-auto">
+
+        <!-- Form -->
+        <div x-show="!submitted">
+            <div class="section-label text-gold font-bold uppercase tracking-[0.3em] text-[11px] mb-8">Enrollment</div>
+            <h1 class="font-serif text-5xl text-navy mb-4">Begin Your <span class="italic text-gold">Legacy</span>.</h1>
+            <p class="text-gray-500 mb-12 text-sm leading-relaxed max-w-xl">Complete the form below to register your interest for the September 2026 cohort. Our admissions team reviews all applications personally.</p>
+
+            <form @submit.prevent="submitForm()" class="space-y-8 bg-white p-10 md:p-14 rounded-3xl shadow-xl border border-navy/5" novalidate>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-2">
+                        <label for="reg-name" class="text-[10px] font-bold uppercase tracking-widest text-navy/60">Full Name <span class="text-gold">*</span></label>
+                        <input id="reg-name" x-model="form.name" required type="text" autocomplete="name"
+                               class="w-full bg-warm-white/50 border-b-2 border-navy/10 py-3 px-4 focus:border-gold outline-none transition-all rounded-t-lg text-sm"
+                               placeholder="Your full name">
+                    </div>
+                    <div class="space-y-2">
+                        <label for="reg-email" class="text-[10px] font-bold uppercase tracking-widest text-navy/60">Email Address <span class="text-gold">*</span></label>
+                        <input id="reg-email" x-model="form.email" required type="email" autocomplete="email"
+                               class="w-full bg-warm-white/50 border-b-2 border-navy/10 py-3 px-4 focus:border-gold outline-none transition-all rounded-t-lg text-sm"
+                               placeholder="your@email.com">
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label for="reg-phone" class="text-[10px] font-bold uppercase tracking-widest text-navy/60">Phone Number</label>
+                    <input id="reg-phone" x-model="form.phone" type="tel" autocomplete="tel"
+                           class="w-full bg-warm-white/50 border-b-2 border-navy/10 py-3 px-4 focus:border-gold outline-none transition-all rounded-t-lg text-sm"
+                           placeholder="+254 700 000 000">
+                </div>
+
+                <div class="space-y-2">
+                    <label for="reg-course" class="text-[10px] font-bold uppercase tracking-widest text-navy/60">Select Programme <span class="text-gold">*</span></label>
+                    <select id="reg-course" x-model="form.course"
+                            class="w-full bg-warm-white/50 border-b-2 border-navy/10 py-3 px-4 focus:border-gold outline-none transition-all rounded-t-lg text-sm">
+                        <option>Professional Diploma in Clinical Spiritual Care</option>
+                        <option>Advanced Certificate in Bioethics</option>
+                        <option>Short Course: Grief & Bereavement</option>
+                    </select>
+                </div>
+
+                <div class="space-y-2">
+                    <label for="reg-background" class="text-[10px] font-bold uppercase tracking-widest text-navy/60">Professional Background <span class="text-gold">*</span></label>
+                    <textarea id="reg-background" x-model="form.background" required rows="4"
+                              class="w-full bg-warm-white/50 border-b-2 border-navy/10 py-3 px-4 focus:border-gold outline-none transition-all rounded-t-lg text-sm resize-none"
+                              placeholder="Briefly describe your current role, faith or ministry background, and why you want to train with AACCSC..."></textarea>
+                </div>
+
+                <div class="space-y-2">
+                    <label for="reg-heard" class="text-[10px] font-bold uppercase tracking-widest text-navy/60">How Did You Hear About Us?</label>
+                    <select id="reg-heard" x-model="form.heardFrom"
+                            class="w-full bg-warm-white/50 border-b-2 border-navy/10 py-3 px-4 focus:border-gold outline-none transition-all rounded-t-lg text-sm">
+                        <option value="">Please select</option>
+                        <option>Colleague or friend</option>
+                        <option>Church or faith community</option>
+                        <option>Hospital or workplace</option>
+                        <option>Social media</option>
+                        <option>Internet search</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="bg-warm-white/60 rounded-2xl p-6 text-xs text-gray-400 leading-relaxed border border-navy/5">
+                    By submitting this form you consent to AACCSC storing and processing your data for admissions purposes in accordance with our privacy policy. We will never share your data with third parties.
+                </div>
+
+                <button type="submit"
+                        :disabled="formLoading"
+                        class="w-full bg-navy text-white py-5 rounded-2xl font-bold uppercase tracking-widest text-xs hover:bg-gold transition-all shadow-xl shadow-navy/20 flex items-center justify-center gap-3 disabled:opacity-70">
+                    <svg x-show="formLoading" class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                    </svg>
+                    <span x-text="formLoading ? 'Submitting...' : 'Submit Application'"></span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Success State -->
+        <div x-show="submitted" class="text-center py-20">
+            <div class="w-24 h-24 bg-gold rounded-full flex items-center justify-center text-white mx-auto mb-10 shadow-2xl shadow-gold/40" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h2 class="font-serif text-5xl text-navy mb-6">Application <span class="italic text-gold">Received</span>.</h2>
+            <p class="text-gray-500 mb-4 max-w-md mx-auto leading-relaxed">
+                Thank you, <span class="font-bold text-navy" x-text="form.name || 'friend'"></span>. Our admissions team will personally review your background and reach out within 3–5 business days.
+            </p>
+            <p class="text-gray-400 text-sm mb-12 max-w-md mx-auto">Check your inbox at <strong x-text="form.email" class="text-navy"></strong> for a confirmation email.</p>
+            <button @click="view = 'home'; submitted = false; window.scrollTo(0,0)"
+                    class="text-navy font-bold uppercase tracking-widest text-xs border-b-2 border-gold pb-1 hover:text-gold transition-colors">
+                Return to Home
+            </button>
+        </div>
+    </div>
+</div>
+<!-- END REGISTER VIEW -->
+
+</main>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+<footer class="bg-navy pt-24 pb-12 px-6 border-t border-white/5">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-16 text-warm-white/50 text-sm pb-16 border-b border-white/5">
+            <div class="md:col-span-2">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-12 h-12 bg-gold rounded-xl flex items-center justify-center text-white font-bold shadow-lg select-none" aria-hidden="true">A</div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-2xl font-bold text-white leading-none">AACCSC</span>
+                        <span class="text-[9px] font-bold text-gold uppercase tracking-[0.3em] mt-1">Academy of Chaplaincy</span>
+                    </div>
+                </div>
+                <p class="max-w-sm leading-relaxed mb-8">Africa's premier professional training academy for chaplaincy and clinical spiritual care. Dedicated to certifying excellence across the continent since 2014.</p>
+                <address class="not-italic space-y-2 text-sm">
+                    <p><a href="mailto:info@aacsc.org" class="hover:text-gold transition-colors">info@aacsc.org</a></p>
+                    <p>Nairobi, Kenya</p>
+                </address>
+            </div>
+            <div>
+                <h4 class="text-gold font-bold uppercase tracking-widest text-[10px] mb-8">Navigate</h4>
+                <ul class="space-y-4">
+                    <li><a @click="view = 'home'; $nextTick(() => document.getElementById('why')?.scrollIntoView({behavior:'smooth'}))" class="hover:text-gold transition-colors cursor-pointer">Why AACCSC</a></li>
+                    <li><a @click="view = 'course'; window.scrollTo(0,0)" class="hover:text-gold transition-colors cursor-pointer">Curriculum</a></li>
+                    <li><a @click="view = 'home'; $nextTick(() => document.getElementById('pricing')?.scrollIntoView({behavior:'smooth'}))" class="hover:text-gold transition-colors cursor-pointer">Fees & Pricing</a></li>
+                    <li><a @click="view = 'home'; $nextTick(() => document.getElementById('testimonials')?.scrollIntoView({behavior:'smooth'}))" class="hover:text-gold transition-colors cursor-pointer">Testimonials</a></li>
+                    <li><a @click="view = 'home'; $nextTick(() => document.getElementById('faq')?.scrollIntoView({behavior:'smooth'}))" class="hover:text-gold transition-colors cursor-pointer">FAQ</a></li>
+                    <li><a @click="view = 'register'; window.scrollTo(0,0)" class="hover:text-gold transition-colors cursor-pointer">Enroll Now</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-gold font-bold uppercase tracking-widest text-[10px] mb-8">Connect</h4>
+                <div class="space-y-4">
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center hover:bg-gold transition-all" aria-label="Facebook">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center hover:bg-gold transition-all" aria-label="LinkedIn">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center hover:bg-gold transition-all" aria-label="Instagram">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                    </div>
+                    <div class="mt-8">
+                        <div class="text-gold font-bold uppercase tracking-widest text-[10px] mb-4">2026 Cohort</div>
+                        <div class="text-white text-sm font-bold">Applications Open</div>
+                        <div class="text-white/40 text-xs mt-1">Deadline: 1 August 2026</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pt-12 flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left">
+            <p class="text-warm-white/20 text-[11px] font-medium">&copy; 2026 African Academy of Chaplaincy & Clinical Spiritual Care. All rights reserved.</p>
+            <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10">
+                <span class="w-2 h-2 bg-gold rounded-full animate-pulse" aria-hidden="true"></span>
+                <span class="text-[10px] font-bold text-warm-white/40 uppercase tracking-widest">Empowering Africa's Caregivers</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
